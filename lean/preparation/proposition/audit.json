@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "量词包含 n = 0 和 n = 1。当 n = 0 时区间退化成单点，两边由直接计算为零。",
+      "clause": "nonnegative-parameter",
+      "conclusion": "对每个 n ∈ ℕ，先用该 n 建立求和区间，再断言双和等于相应闭式。因此冻结目标对原文的每个参数值作出同一断言。",
+      "definitions": "论文记号 ℕ = {0,1,2,…}，与 Lean 的自然数类型具有相同取值。n 是中心位置和半区间长度，2n 是两个二项式系数的公共上标。",
+      "dependencies": "参数域由 ℕ 提供。n 在求和区间和下标中经标准嵌入进入 ℤ，在闭式中进入 ℚ。",
+      "hypotheses": "n 的唯一取值条件是非负整数。系数定义中的条件分支取决于其整数下标，参数量词之后直接断言等式。",
+      "nonvacuity": "n = 1 是合法参数，取值后双和为 8，闭式也是 8。",
+      "quantifiers": "唯一外层参数是 n，∀ n : ℕ 对每个自然数给出同一形式的等式。对 n 的全称量化涵盖任意大的自然数。",
+      "scope_and_credit": "逐字证据为 README 第 5 行和 Target 第 19 行。参数域来自预印本 Notation 和刊本第 1.1 节，应用于 Brent 与 Osborn 的求值定理。刊本第 356 行明确记录该数列的零参数。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=5 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两端 ±n 都计入，分别给出下标 0 与 2n。越过端点一步得到下标 −1 或 2n+1，相应系数为零。",
+      "clause": "centered-index-ranges",
+      "conclusion": "区间外的任一指标会使相应因子为零。把原文的和限制到两个闭区间保留全部可能贡献，且每个有序对仍恰计一次。",
+      "definitions": "Finset.Icc 在 ℤ 上满足 k ∈ Icc (−n) n 当且仅当 −n ≤ k ≤ n。由下标 j = n+k，条件 0 ≤ j ≤ 2n 等价于 −n ≤ k ≤ n，ℓ 同理。",
+      "dependencies": "使用整数次序、Finset.Icc 的成员条件和二项式系数的零延拓。",
+      "hypotheses": "n ≥ 0 使两端 −n 和 n 顺序正确。原文的两个系数按各自下标零延拓。",
+      "nonvacuity": "每个 n 都有 (0,0)。n = 1 时有 9 个有序对，(1,0) 与 (0,1) 均在相应的内外层区间。",
+      "quantifiers": "对固定 n，外层 k 遍历全部 2n+1 个整数，内层 ℓ 对每个 k 再独立遍历同一集合。共有 (2n+1)² 个有序对。",
+      "scope_and_credit": "逐字证据为 README 第 19 行和 Target 第 12 行。预印本第 3 页的约定解释了定理 3.1 中省略求和端点的写法。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j = −1 和 j = N+1 的值均为零，j = 0 和 j = N 的值均为 1。N = 0 时仅 j = 0 的系数非零。",
+      "clause": "binomial-zero-extension",
+      "conclusion": "j > N 时 Nat.choose 在超出上标处为零。0 ≤ j ≤ N 时，Nat.choose 给出通常的二项式系数。因此在所有整数下标上，该定义与 README 和原文的约定同值。",
+      "definitions": "当 j < 0，条件 0 ≤ j 为假，返回有理数 0。当 j ≥ 0，j.toNat 保留 j 的自然数值，再取 Nat.choose 并嵌入 ℚ。",
+      "dependencies": "使用 Int.toNat 对非负整数保值、Nat.choose 的端点和超界性质，以及自然数到有理数的嵌入。",
+      "hypotheses": "N 是自然数，满足原文对整数上标 N ≥ 0 的条件。j ≥ 0 时，j > N 等价于 j.toNat > N。",
+      "nonvacuity": "N = 2 时下标 −1、1、3 分别给出 0、2、0，覆盖两个越界方向和区间内取值。",
+      "quantifiers": "系数函数接受任意 N ∈ ℕ 及任意整数下标 j。Target 定义中名为 k 的形参承担这里的 j。",
+      "scope_and_credit": "逐字证据为 README 第 19 行和 Target 第 8 行。这个约定见预印本第 3 页 Notation 及刊本第 1.1 节。https://arxiv.org/pdf/1411.1477v1#page=3 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = −n 时第一因子为 C(2n,0) = 1。ℓ = n 时第二因子为 C(2n,2n) = 1。两个指标皆为零时因子乘积为 C(2n,n)²。",
+      "clause": "centered-binomial-factors",
+      "conclusion": "两个系数相乘正好得到 C(2n,n+k)C(2n,n+ℓ)。交换 k 与 ℓ 只交换两个因子。",
+      "definitions": "两个因子的上标都为自然数 2n，下标分别是整数 n+k 与 n+ℓ。每个系数经零延拓定义取有理数。",
+      "dependencies": "使用 brentOsbornBinomial、整数加法、Nat.choose 和有理数乘法。",
+      "hypotheses": "k、ℓ 均在 [−n,n] 内，所以两个整数下标均落在 [0,2n]，且自然数转换保持原值。",
+      "nonvacuity": "n = 1、k = 1、ℓ = 0 时，两个因子分别为 1 和 2，乘积为 2，权重为 1。",
+      "quantifiers": "每个 n 和每个有序对 (k,ℓ) 共同决定一项。第一因子只依赖 n、k，第二因子只依赖 n、ℓ。",
+      "scope_and_credit": "逐字证据为 README 第 9 行和 Target 第 13–14 行。两个中心因子见原文式（1.1）、式（3.2）和定理 3.1。https://arxiv.org/pdf/1411.1477v1#page=1 https://arxiv.org/pdf/1411.1477v1#page=4 https://arxiv.org/pdf/1411.1477v1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 k = ℓ 或 k = −ℓ 时权重为零。若 k = 0，则权重为 ℓ²，包括原点。",
+      "clause": "absolute-difference-of-squares",
+      "conclusion": "平方差分解为 (k−ℓ)(k+ℓ)，所以权重等于 |k−ℓ||k+ℓ|。交换 k、ℓ 使平方差变号，取绝对值后该项权重相同。",
+      "definitions": "先将 k 和 ℓ 从 ℤ 嵌入 ℚ，分别取平方，再相减和取绝对值。该嵌入保乘法、减法与次序，故也保持绝对值。",
+      "dependencies": "使用有理数平方、整数到有理数的保序嵌入、绝对值的乘法性质及平方差分解。",
+      "hypotheses": "论文取 α = 2、β = 1，两个指标保持为任意允许的有符号整数。",
+      "nonvacuity": "n = 2 时，(k,ℓ) = (2,1) 及 (1,2) 的平方差分别为 3 和 −3，权重均为 3。",
+      "quantifiers": "对求和域中的每个有序对 (k,ℓ)，各自计算一次平方差的绝对值并乘上该对的两个系数。",
+      "scope_and_credit": "逐字证据为 README 第 9 行和 Target 第 15 行。该权重见预印本动机式（1.1）、定义式（3.2）及 Brent 与 Osborn 的定理 3.1。https://arxiv.org/pdf/1411.1477v1#page=1 https://arxiv.org/pdf/1411.1477v1#page=4 https://arxiv.org/pdf/1411.1477v1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0 时游走长度和末点均为零，U(0) = 0，右侧也因 n² 为零。n = 1 时和式含四个权重为 1 的有序项，每项为 2。",
+      "clause": "closed-form-equality",
+      "conclusion": "沿预印本第 6 节，令两个末点为 i、j，置 p = (i+j)/2、q = (i−j)/2。权重为 4|pq|。若两条走步序列有 h 个位置同号，则这些位置驱动 p，其余 2n−h 个位置驱动 q。固定同号位置集合后，两组符号可独立选取。记 U(t) = Σₐ C(t,a)|a−t/2|，以 h 汇总所有走步对得 W₁(n)/4 = Σₕ C(2n,h)U(h)U(2n−h)，其中 0 ≤ h ≤ 2n。这里使用出现次数，故系数无需概率归一化。\n\nU(0) = 0。对 t ≥ 1，由对称性，U(t) 是在 a > t/2 上对 (2a−t)C(t,a) 求和。展开为 t[C(t−1,a−1)−C(t−1,a)] 并消项，得 U(2r) = rC(2r,r)，以及 r ≥ 1 时 U(2r−1) = rC(2r,r)/2。代入双和化简式，h = 2r 的偶数部分为 C Σᵣ r(n−r)C(n,r)²，h = 2r−1 的奇数部分为 C Σᵣ r²C(n,r)²，后者可补上值为零的 r = 0 项。两部分相加为 nC Σᵣ rC(n,r)²。用 r ↔ n−r 的对称性及 Vandermonde 恒等式 Σᵣ C(n,r)² = C，得 Σᵣ rC(n,r)² = nC/2，故 W₁(n) = 2n²C²。等式在 ℚ 中逐项保持。",
+      "definitions": "令 C = C(2n,n)。右侧先取 n² 与 C²，再乘以 2。Nat.choose (2 * n) n 给出 C，嵌入 ℚ 后的平方与整数平方一致。",
+      "dependencies": "书面证明使用同号步数分类、绝对一阶二项式和的消项公式、二项式对称性和 Vandermonde 恒等式。冻结等式使用有理数运算、有限和及 Nat.choose。https://arxiv.org/pdf/1411.1477v1#page=11 https://arxiv.org/pdf/1411.1477v1#page=12 https://arxiv.org/pdf/1411.1477v1#page=13",
+      "hypotheses": "固定 n ≥ 0，采用两个独立的整数闭区间和权重 |k²−ℓ²|。用两条各走 2n 步的独立对称随机游走表示两个中心指标，每一步为 ±1/2。每个末点对的出现次数等于两个二项式因子的乘积。",
+      "nonvacuity": "n = 2 时中心系数为 6，闭式为 2·4·36 = 288。直接按 |k| = 0、1、2 分组，三组二项式系数总和依次为 6、8、2，双和为 2(6·8·1+6·2·4+8·2·3) = 288。",
+      "quantifiers": "对每个 n ∈ ℕ，把该 n 的全部求和项合计，与同一 n 的闭式作精确等值比较。",
+      "scope_and_credit": "逐字证据为 README 第 8–10 行及 Target 第 20 行。预印本定理 3.1 和刊本定理 4 将求值归功于 Brent 与 Osborn。预印本第 6 节由四位合著者给出较短证明。https://arxiv.org/pdf/1411.1477v1#page=5 https://arxiv.org/pdf/1411.1477v1#page=13 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0 的两个区间均为单点。此时出现的幂均为平方，直接得到零权重。",
+      "clause": "zero-parameter",
+      "conclusion": "唯一求和项为 1·1·|0²−0²| = 0，右侧为 2·0²·1² = 0。",
+      "definitions": "整数闭区间 Icc 0 0 为 {0}，且 Nat.choose 0 0 = 1。左侧唯一的有序对是 (0,0)。",
+      "dependencies": "使用闭区间单点性质、有限和的单项计算、C(0,0) = 1、有理数零的平方和绝对值。",
+      "hypotheses": "零属于原文的 ℕ，冻结目标依照该定义对 n = 0 断言等式。",
+      "nonvacuity": "该实例包含一个求和项，系数乘积为 1，项值为零来自权重。",
+      "quantifiers": "将 Target 的全称等式在 n = 0 实例化。",
+      "scope_and_credit": "逐字证据为 README 第 19 行和 Target 第 19–20 行。预印本 Notation 包含零，刊本第 356 行把同一数列的起点写为 n = 0。https://arxiv.org/pdf/1411.1477v1#page=3 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21293c8f260ca69133942f1f7be810a139f22c39a1ff42b22722b987189868c7",
+  "repository": "lean4human/L4H-20261215-022419-8EDE-BrentOsbornDoubleBinomialSumClosedForm",
+  "reviewer_operation": "site-review-BYSTqoHPO2b9pNEMihbdTiWN2d0h_6ARogKCwY5Ilgs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-022419-8EDE-BrentOsbornDoubleBinomialSumClosedForm 的管理登记与审查回执均为 HTTP 200。审查回执正文与 review-context.json 相等，冻结修订为 1，源提交为 db50d27d71da4f7b81684dac6ea9bee905356777。登记的标题、完整陈述、出处和假设与冻结 README 第 1、5–11、15、19 行逐字相符，登记英文版同样一致。登记和实施稿解码后的 leanStatement、实施件 Target.lean 与冻结 Target.lean 逐字节相等，包括末尾换行。重算冻结 Target 的 SHA-256 得 b1644d6731cd0054c684fd00a6525d83f999f42f0927a37434a7e9dfa22f1282，与审查坐标相符。登记和实施稿的双语题面、来源、假设及书面结果归功字段一致。https://github.com/lean4human/L4H-20261215-022419-8EDE-BrentOsbornDoubleBinomialSumClosedForm/blob/db50d27d71da4f7b81684dac6ea9bee905356777/README.md\n\n固定原件 arXiv:1411.1477v1 的 PDF SHA-256 为 685c73a751c827e891b9303d60fd2296244592d1d34cc9c5b9587fa0cceae0ed，与随附校验值相符。按版式重新提取的全文与随附文本逐字节相同。第 1 页 §1 在式（1.1）之前写道 “The problem of finding a closed form for the binomial sum”，并说明该问题来自 Hadamard 最大行列式问题的概率方法应用。紧接式（1.1）的段落给出闭式并把既有证明归给 Brent 与 Osborn。第 3 页 Notation 给出 ℕ 和二项式零延拓。第 4 页式（3.2）定义 Wβ(n)，第 5 页定理 3.1 明列 W₁(n) 的双和与闭式，第 13 页 Proof of Theorem 3.1 对完整双和求值。第 11–12 页引理 6.1 和引理 6.4 提供证明中的游走分解。第 17 页参考文献 [4] 指向 Brent 与 Osborn 的 arXiv:1309.2795v2，日期为 2013 年 9 月 12 日。https://arxiv.org/pdf/1411.1477v1#page=1 https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=4 https://arxiv.org/pdf/1411.1477v1#page=5 https://arxiv.org/pdf/1411.1477v1#page=11 https://arxiv.org/pdf/1411.1477v1#page=12 https://arxiv.org/pdf/1411.1477v1#page=13 https://arxiv.org/pdf/1411.1477v1#page=17\n\n2016 年 JIS 固定刊本 TeX 的 SHA-256 为 07103b4d9477c93e60c51fde96c8490383df8de91df41052eba06992c3fa8da8，与来源身份记录相符。刊本第 113–128 行的式（1）和式（2）确认题目和归功，第 230–236 行确认记号约定，第 345–348 行定义 Wβ(n)，第 373–382 行以 Brent 和 Osborn 署名重述定理 4。第 356 行把 S₂,₁(n) 的数列明确记为从 n = 0 开始。第 757–761 行的 rpb255 书目条目同样指向 2013 年证明。四位合著者记录求值动机，Brent 与 Osborn 获得既有书面证明的归功。2013 年证明的署名和版本由两份已核原文中的明示归功和书目交叉核实。2013 年预印本的证明正文、最早提题者及首提日期仍待直接文献确认。登记的 written-result 和 proved-in-source 符合文献记录。https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/abs/1309.2795v2\n\n原文对无显式限界的两个指标采用零延拓。对每个 n ∈ ℕ，从条件 0 ≤ n+k ≤ 2n 与 0 ≤ n+ℓ ≤ 2n 得两个整数闭区间。区间中的项逐一对应，且有理数嵌入保持并反映这条整值等式。n = 0 单独计算得两侧均为零。定理 3.1 和定理 4 的单参数、二项式因子、权重及整个闭式全部保留。Lean 实施件的命题接口及其与原文的对应按源码静态核对。\n\n实际接纳格式以指定 remark3Item2 的 request.json、response.json、after.json 和 disclosure.json 相互核对。响应为 HTTP 200，后续状态为 submitted 且修订从 1 升至 2，披露结果为 accepted。对样例请求去掉 agentDisclosure 后按键排序并紧凑序列化，重算所得 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与回执的 requestDigest 完全相符。这里采用同一业务载荷结构。review_scope 含对应关系、取值域、边界、非空性和依赖，reading 的英中两版各只有 motivation、credit、contribution 三个纯文本字段。每条 proposal 引文配对均逐字见于冻结文件，每条 audit 以同一条款 ID 对应并用 matches 记录论证，整体 disposition 为 supported。",
+  "source_digest": "c416e97fa954f722e091549fef93ff24bc96c06a550c3848cd2112a8abf1694d",
+  "target_id": "proposition"
+}
