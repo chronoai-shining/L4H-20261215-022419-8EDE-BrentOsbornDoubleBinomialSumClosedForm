@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-022419-8EDE-BrentOsbornDoubleBinomialSumClosedForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "b1644d6731cd0054c684fd00a6525d83f999f42f0927a37434a7e9dfa22f1282",
+      "source": {
+        "revision": "db50d27d71da4f7b81684dac6ea9bee905356777",
+        "path": "README.md",
+        "sha256": "c416e97fa954f722e091549fef93ff24bc96c06a550c3848cd2112a8abf1694d",
+        "authors": [
+          "Richard P. Brent",
+          "Judy-anne H. Osborn"
+        ],
+        "locator": "Some Binomial Sums Involving Absolute Values, arXiv:1411.1477v1, page 1, equation (1.1), page 5, Theorem 3.1 (Brent and Osborn), and page 13, Proof of Theorem 3.1. Journal version, Section 1, equations (1) and (2), and Section 3.1, Theorem 4 (Brent and Osborn).",
+        "prior_credit": "Richard P. Brent and Judy-anne H. Osborn proved the evaluation in arXiv:1309.2795v2 (2013), as credited in both versions of the four-author paper. The 2014 preprint records the evaluation problem as motivation and gives a shorter proof in Section 6. The earliest proposer and proposal date are unconfirmed."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$, the centered double binomial sum has the closed form\n\n$$\nW_1(n)=\\sum_{k=-n}^{n}\\sum_{\\ell=-n}^{n}\n  \\binom{2n}{n+k}\\binom{2n}{n+\\ell}\\lvert k^2-\\ell^2\\rvert\n  =2n^2\\binom{2n}{n}^{\\!2}.\n$$",
+          "title": "Closed form for the Brent–Osborn double binomial sum",
+          "value": "Formalizes the exact finite-sum evaluation that arose in work on the Hadamard maximal determinant problem, including the zero parameter."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，下列中心双重二项式和满足恒等式\n\n$$\nW_1(n)=\\sum_{k=-n}^{n}\\sum_{\\ell=-n}^{n}\n  \\binom{2n}{n+k}\\binom{2n}{n+\\ell}\\lvert k^2-\\ell^2\\rvert\n  =2n^2\\binom{2n}{n}^{\\!2}.\n$$",
+          "title": "Brent–Osborn 双重二项式和的闭式",
+          "value": "形式化 Hadamard 最大行列式研究中出现的有限双和求值恒等式，并纳入参数为零的情形。"
+        }
+      }
+    }
+  }
 }
