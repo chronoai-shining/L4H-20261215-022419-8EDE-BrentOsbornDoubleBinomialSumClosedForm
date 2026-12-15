@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "b1644d6731cd0054c684fd00a6525d83f999f42f0927a37434a7e9dfa22f1282",
-      "source": {
-        "revision": "db50d27d71da4f7b81684dac6ea9bee905356777",
-        "path": "README.md",
-        "sha256": "c416e97fa954f722e091549fef93ff24bc96c06a550c3848cd2112a8abf1694d",
-        "authors": [
-          "Richard P. Brent",
-          "Judy-anne H. Osborn"
-        ],
-        "locator": "Some Binomial Sums Involving Absolute Values, arXiv:1411.1477v1, page 1, equation (1.1), page 5, Theorem 3.1 (Brent and Osborn), and page 13, Proof of Theorem 3.1. Journal version, Section 1, equations (1) and (2), and Section 3.1, Theorem 4 (Brent and Osborn).",
-        "prior_credit": "Richard P. Brent and Judy-anne H. Osborn proved the evaluation in arXiv:1309.2795v2 (2013), as credited in both versions of the four-author paper. The 2014 preprint records the evaluation problem as motivation and gives a shorter proof in Section 6. The earliest proposer and proposal date are unconfirmed."
-      },
       "reading": {
         "en": {
           "statement": "For every nonnegative integer $n$, the centered double binomial sum has the closed form\n\n$$\nW_1(n)=\\sum_{k=-n}^{n}\\sum_{\\ell=-n}^{n}\n  \\binom{2n}{n+k}\\binom{2n}{n+\\ell}\\lvert k^2-\\ell^2\\rvert\n  =2n^2\\binom{2n}{n}^{\\!2}.\n$$",
@@ -36,7 +23,44 @@
           "title": "Brent–Osborn 双重二项式和的闭式",
           "value": "形式化 Hadamard 最大行列式研究中出现的有限双和求值恒等式，并纳入参数为零的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 0 时两个区间都为单点 {0}，唯一项的权重为零，右边由 n² 为零。两端 k = −n 与 k = n 的二项式因子分别为 C(2n,0) 与 C(2n,2n)，均等于 1。|k| = |ℓ| 时权重为零。",
+        "correspondence": {
+          "conclusion": "取 β = 1，整个有序双和等于 2n² 乘以中心二项式系数 C(2n,n) 的平方。逐项运算与等式在 Lean 中取有理数。所有数值都是整数，经标准嵌入后等式等价。",
+          "correspondence": "Target 第 7–8 行定义零延拓。第 11–15 行用两个整数 Icc、两个中心二项式因子和一个平方差绝对值定义 W₁(n)。第 18–20 行量化全部自然数并断言等式，含系数 2、n 的平方和中心二项式系数的平方。https://github.com/lean4human/L4H-20261215-022419-8EDE-BrentOsbornDoubleBinomialSumClosedForm/blob/db50d27d71da4f7b81684dac6ea9bee905356777/lean/targets/proposition/Target.lean#L7-L20",
+          "definitions": "预印本第 3 页 Notation 与刊本第 1.1 节约定自然数含零，并把下标越界的二项式系数定义为零。预印本第 4 页式（3.2）把 Wβ(n) 定为 S₂,β(n)，权重为 |k²−ℓ²| 的 β 次幂。刊本式（10）采用同一定义。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=4 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+          "hypotheses": "n 为任意非负整数。对每个 n，两个整数求和指标独立遍历从 −n 到 n 的闭区间。由 0 ≤ n+k ≤ 2n 等价于 −n ≤ k ≤ n，且 ℓ 同理，显式闭区间恰覆盖原文零延拓约定下可能有贡献的所有项。",
+          "reviewer": "site-review-BYSTqoHPO2b9pNEMihbdTiWN2d0h_6ARogKCwY5Ilgs",
+          "scope": "审查覆盖冻结修订 1 中单一参数 n 的 W₁(n) 完整求值及其归功。预印本随后列出的双参数不等式是猜想 3.1，刊本将该不等式列为归功于 Krattenthaler 与 Schneider 的定理 5。冻结目标对应预印本定理 3.1 及刊本定理 4。https://arxiv.org/pdf/1411.1477v1#page=5 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+          "source_statement": "Richard P. Brent、Hideyuki Ohtsuka、Judy-anne H. Osborn 和 Helmut Prodinger 在 2014 年预印本第 1 页第 1 节式（1.1）陈述求闭式的问题，同页给出闭式并交代既有证明。第 5 页第 3.1 节定理 3.1 以 Brent 和 Osborn 署名陈述恒等式，第 13 页第 6 节给出较短的证明。2016 年刊本第 1 节式（1）和式（2）、第 3.1 节定理 4 给出相同求值。https://arxiv.org/pdf/1411.1477v1#page=1 https://arxiv.org/pdf/1411.1477v1#page=5 https://arxiv.org/pdf/1411.1477v1#page=13 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex"
+        },
+        "dependencies": "Target 导入 Mathlib，使用整数闭区间、Nat.choose、Int.toNat、有理数嵌入、绝对值、幂和有限和。预印本第 6 节的书面证明用独立对称 Bernoulli 游走、同号步数分解与 Vandermonde 恒等式。所附 Lean 实施件提供冻结命题，按源码静态核对。https://arxiv.org/pdf/1411.1477v1#page=11 https://arxiv.org/pdf/1411.1477v1#page=12 https://arxiv.org/pdf/1411.1477v1#page=13",
+        "domains": "参数 n 属于 ℕ，两个指标 k、ℓ 属于 ℤ。二项式上标 2n 属于 ℕ，下标 n+k 和 n+ℓ 先在 ℤ 中形成，再在非负时转成 ℕ。系数、平方、乘积、绝对值、求和及等式的值均在 ℚ 中计算。",
+        "evidence": {
+          "audit_sha256": "5f390a95df44cd0ef1e59276318eeae09830b88de1e822ddc3b2577610a3a648",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21293c8f260ca69133942f1f7be810a139f22c39a1ff42b22722b987189868c7"
+        },
+        "nonvacuity": "n 无附加前提。对每个 n，区间含 0。对 n ≥ 1，(k,ℓ) = (n,0) 的项为 n²C(2n,n) > 0。n = 1 时有四个非零有序项，每项为 2，整和为 8。",
+        "preparer": "site-publication-db50d27d71da4f7b81684dac6ea9bee905356777",
+        "reviewer": "site-review-BYSTqoHPO2b9pNEMihbdTiWN2d0h_6ARogKCwY5Ilgs",
+        "source_sha256": "c416e97fa954f722e091549fef93ff24bc96c06a550c3848cd2112a8abf1694d",
+        "target_digest": "b1644d6731cd0054c684fd00a6525d83f999f42f0927a37434a7e9dfa22f1282"
+      },
+      "source": {
+        "authors": [
+          "Richard P. Brent",
+          "Judy-anne H. Osborn"
+        ],
+        "locator": "Some Binomial Sums Involving Absolute Values, arXiv:1411.1477v1, page 1, equation (1.1), page 5, Theorem 3.1 (Brent and Osborn), and page 13, Proof of Theorem 3.1. Journal version, Section 1, equations (1) and (2), and Section 3.1, Theorem 4 (Brent and Osborn).",
+        "path": "README.md",
+        "prior_credit": "Richard P. Brent and Judy-anne H. Osborn proved the evaluation in arXiv:1309.2795v2 (2013), as credited in both versions of the four-author paper. The 2014 preprint records the evaluation problem as motivation and gives a shorter proof in Section 6. The earliest proposer and proposal date are unconfirmed.",
+        "revision": "db50d27d71da4f7b81684dac6ea9bee905356777",
+        "sha256": "c416e97fa954f722e091549fef93ff24bc96c06a550c3848cd2112a8abf1694d"
+      },
+      "state": "ready",
+      "target_digest": "b1644d6731cd0054c684fd00a6525d83f999f42f0927a37434a7e9dfa22f1282"
     }
   }
 }
